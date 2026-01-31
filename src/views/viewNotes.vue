@@ -3,28 +3,68 @@
     <div class="card has-background-success p-4">
       <div class="field">
         <div class="control">
-          <textarea class="textarea" placeholder="Add a new note"></textarea>
+          <textarea
+            v-model="newNote"
+            ref="newNotesRef"
+            class="textarea"
+            placeholder="Add a new note"
+          ></textarea>
         </div>
       </div>
 
       <div class="field is-grouped is-grouped-right">
         <div class="control">
-          <button class="button is-link has-background-primary-dark" >Add New Note</button>
+          <button
+            @click="addNote"
+            :disabled="!newNote"
+            class="button is-link has-background-primary-dark"
+          >
+            Add New Note
+          </button>
         </div>
       </div>
     </div>
-    <div class="card" v-for="i in 3">
-      <div class="card-content">
-        <div class="content">
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Sed mollitia perferendis eos
-          dolorem id officia deserunt quia impedit est quasi voluptatem adipisci laboriosam voluptas
-          doloremque, suscipit modi, debitis voluptates! Necessitatibus?
-        </div>
-      </div>
-      <footer class="card-footer">
-        <a href="#" class="card-footer-item">Edit</a>
-        <a href="#" class="card-footer-item">Delete</a>
-      </footer>
-    </div>
+    <Note v-for="note in notes" :key="note.id" :note="note" />
   </div>
 </template>
+
+<script setup>
+/*
+    imports
+  */
+import { ref } from 'vue'
+import Note from '@/components/Note/Note.vue'
+
+/*
+  notes
+*/
+const newNote = ref('')
+const newNotesRef = ref(null)
+
+const notes = ref([
+  {
+    id: 'id1',
+    content:
+      'Lorem ipsum dolor, sit amet consectetur adipisicing elit Sed mollitia perferendis suscipit modi, debitis voluptates! eosdolorem id officia. ',
+  },
+  {
+    id: 'id1',
+    content:
+      'quia impedit est quasi voluptatem adipisci laboriosam voluptas doloremque, suscipit modi, debitis voluptates! Necessitatibus.',
+  },
+])
+
+const addNote = () => {
+  let currentDat = new Date().getTime(),
+    id = currentDat.toString()
+
+  let note = {
+    id,
+    content: newNote.value,
+  }
+
+  notes.value.unshift(note)
+  newNote.value = ''
+  newNotesRef.value.focus()
+}
+</script>
