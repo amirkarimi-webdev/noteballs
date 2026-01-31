@@ -1,12 +1,17 @@
-<script setup lang="ts">
-import { RouterView } from 'vue-router'
-</script>
-
 <template>
-  <RouterLink to="/">Notes</RouterLink> | 
-  <RouterLink to="/stats">Stats</RouterLink>
+  <NavBar />
 
-  <RouterView />
+  <div class="container is-max-desktop px-2 py-4">
+    <RouterView />
+  </div>
 </template>
+
+<script setup>
+/*
+  Imports
+*/
+import { RouterView } from 'vue-router'
+import NavBar from '@/components/Layout/NavBar.vue'
+</script>
 
 <style scoped></style>
