@@ -24,7 +24,7 @@
         </div>
       </div>
     </div>
-    <Note v-for="note in notes" :key="note.id" :note="note" />
+    <Note v-for="note in notes" :key="note.id" :note="note" @deleteClicked="deleteNote" />
   </div>
 </template>
 
@@ -48,7 +48,7 @@ const notes = ref([
       'Lorem ipsum dolor, sit amet consectetur adipisicing elit Sed mollitia perferendis suscipit modi, debitis voluptates! eosdolorem id officia. ',
   },
   {
-    id: 'id1',
+    id: 'id2',
     content:
       'quia impedit est quasi voluptatem adipisci laboriosam voluptas doloremque, suscipit modi, debitis voluptates! Necessitatibus.',
   },
@@ -66,5 +66,12 @@ const addNote = () => {
   notes.value.unshift(note)
   newNote.value = ''
   newNotesRef.value.focus()
+}
+
+/*
+delete note 
+*/
+const deleteNote = (idToDelete) => {
+  notes.value = notes.value.filter((note) => note.id !== idToDelete)
 }
 </script>
