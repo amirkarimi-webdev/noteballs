@@ -24,7 +24,12 @@
         </div>
       </div>
     </div>
-    <Note v-for="note in notes" :key="note.id" :note="note" @deleteClicked="deleteNote" />
+    <Note
+      v-for="note in storeNotes.notes"
+      :key="note.id"
+      :note="note"
+      @deleteClicked="deleteNote"
+    />
   </div>
 </template>
 
@@ -33,11 +38,18 @@
     imports
   */
 import { ref } from 'vue'
+import { useStoreNotes } from '@/stores/storeNotes'
 import Note from '@/components/Note/Note.vue'
+
+/*
+  stores
+*/
+const storeNotes = useStoreNotes()
 
 /*
   notes
 */
+
 const newNote = ref('')
 const newNotesRef = ref(null)
 
@@ -55,15 +67,7 @@ const notes = ref([
 ])
 
 const addNote = () => {
-  let currentDat = new Date().getTime(),
-    id = currentDat.toString()
-
-  let note = {
-    id,
-    content: newNote.value,
-  }
-
-  notes.value.unshift(note)
+  storeNotes.addNote(newNote.value)
   newNote.value = ''
   newNotesRef.value.focus()
 }
