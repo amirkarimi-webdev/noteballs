@@ -33,7 +33,11 @@ export const useStoreNotes = defineStore('useNotes', () => {
     notes.value.unshift(note)
   }
 
-  return { notes, addNote }
+  const deleteNote = (idToDelete: string) => {
+    notes.value = notes.value.filter((note) => note.id !== idToDelete)
+  }
+
+  return { notes, addNote, deleteNote }
 })
 
 /*

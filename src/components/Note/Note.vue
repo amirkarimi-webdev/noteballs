@@ -10,7 +10,7 @@
     </div>
     <footer class="card-footer">
       <a href="#" class="card-footer-item">Edit</a>
-      <a @click.prevent="deleteHandlerClicked" href="#" class="card-footer-item">Delete</a>
+      <a @click.prevent="storeNotes.deleteNote(note.id)" href="#" class="card-footer-item">Delete</a>
     </footer>
   </div>
 </template>
@@ -21,6 +21,11 @@ imports
 */
 
 import { computed } from 'vue'
+import { useStoreNotes } from '@/stores/storeNotes'
+/*
+  stores
+*/
+const storeNotes = useStoreNotes()
 
 /* 
    props
@@ -33,11 +38,6 @@ const props = defineProps({
 })
 
 /*
-emits 
-*/
-const emit = defineEmits(['deleteClicked'])
-
-/*
   charecter length
 */
 
@@ -47,11 +47,5 @@ const charecterLength = computed(() => {
   return `${length} ${description}`
 })
 
-/*
-delete handler 
-*/
 
-const deleteHandlerClicked = () => {
-  emit('deleteClicked', props.note.id)
-}
 </script>

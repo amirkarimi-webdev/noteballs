@@ -28,7 +28,6 @@
       v-for="note in storeNotes.notes"
       :key="note.id"
       :note="note"
-      @deleteClicked="deleteNote"
     />
   </div>
 </template>
@@ -72,10 +71,4 @@ const addNote = () => {
   newNotesRef.value.focus()
 }
 
-/*
-delete note 
-*/
-const deleteNote = (idToDelete) => {
-  notes.value = notes.value.filter((note) => note.id !== idToDelete)
-}
 </script>
