@@ -55,7 +55,25 @@ export const useStoreNotes = defineStore('useNotes', () => {
     })
   }
 
-  return { notes, addNote, deleteNote, getNoteContent, updateNotes }
+  const totalNotesCount = computed(() => {
+    return notes.value.length
+  })
+
+  const totalCharacterCount = computed(() => {
+    let count = 0
+    notes.value.forEach((note) => count += note.content.length)
+    return count
+  })
+
+  return {
+    notes,
+    addNote,
+    deleteNote,
+    getNoteContent,
+    updateNotes,
+    totalNotesCount,
+    totalCharacterCount,
+  }
 })
 
 /*
