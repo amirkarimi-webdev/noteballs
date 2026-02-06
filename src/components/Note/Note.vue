@@ -9,8 +9,10 @@
       </div>
     </div>
     <footer class="card-footer">
-      <a href="#" class="card-footer-item">Edit</a>
-      <a @click.prevent="storeNotes.deleteNote(note.id)" href="#" class="card-footer-item">Delete</a>
+      <RouterLink :to="`/editNote/${note.id}`" href="#" class="card-footer-item">Edit</RouterLink>
+      <a @click.prevent="storeNotes.deleteNote(note.id)" href="#" class="card-footer-item"
+        >Delete</a
+      >
     </footer>
   </div>
 </template>
@@ -46,6 +48,4 @@ const charecterLength = computed(() => {
   let description = length > 1 ? 'charecters' : 'charecter'
   return `${length} ${description}`
 })
-
-
 </script>
