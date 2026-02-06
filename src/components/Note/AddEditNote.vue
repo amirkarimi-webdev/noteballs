@@ -1,5 +1,6 @@
 <template>
-  <div class="card has-background-success p-4">
+  <div class="card p-4" :class="`has-background-${bgColor}`">
+    <label v-if="label" class="label has-text-white">{{ label }}</label>
     <div class="field">
       <div class="control">
         <textarea
@@ -7,7 +8,7 @@
           @input="$emit('update:modelValue', $event.target.value)"
           ref="textareaRef"
           class="textarea"
-          placeholder="Add a new note"
+          :placeholder="placeholder"
         ></textarea>
       </div>
     </div>
@@ -31,6 +32,17 @@ const props = defineProps({
     type: String,
     requierd: true,
   },
+  bgColor: {
+    type: String,
+    default: 'success',
+  },
+  placeholder: {
+    type: String,
+    default: 'Type somthing...',
+  },
+  label: {
+    type: String,
+  }
 })
 
 /*
