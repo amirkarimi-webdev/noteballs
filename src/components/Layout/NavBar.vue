@@ -22,11 +22,11 @@
 
       <div id="navbarBasicExample" class="navbar-menu" :class="{ 'is-active': showMobileNav }">
         <div class="navbar-end">
-          <RouterLink to="/" class="navbar-item" active-class="is-active has-background-white">
+          <RouterLink @click="showMobileNav = false " to="/" class="navbar-item" active-class="is-active has-background-white">
             Notes
           </RouterLink>
 
-          <RouterLink to="/stats" class="navbar-item" active-class="is-active has-background-white">
+          <RouterLink @click="showMobileNav = false " to="/stats" class="navbar-item" active-class="is-active has-background-white">
             Stats
           </RouterLink>
         </div>
