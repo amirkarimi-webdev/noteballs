@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 export const useStoreNotes = defineStore('useNotes', () => {
   /*
@@ -37,7 +37,25 @@ export const useStoreNotes = defineStore('useNotes', () => {
     notes.value = notes.value.filter((note) => note.id !== idToDelete)
   }
 
-  return { notes, addNote, deleteNote }
+  const updateNotes = (id: string, content: string) => {
+    const index = notes.value.findIndex((note) => note.id === id)
+    if (index !== -1) {
+      notes.value[index]!.content = content
+    }
+  }
+
+  /*
+    getters -> computed()s
+  */
+
+  function getNoteContent(id: string) {
+    return computed(() => {
+      const note = notes.value.find((n) => n.id === id)
+      return note?.content || ''
+    })
+  }
+
+  return { notes, addNote, deleteNote, getNoteContent, updateNotes }
 })
 
 /*
