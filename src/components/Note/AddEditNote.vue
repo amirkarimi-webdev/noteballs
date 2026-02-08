@@ -9,6 +9,7 @@
           ref="textareaRef"
           class="textarea"
           :placeholder="placeholder"
+          v-autofocus
         ></textarea>
       </div>
     </div>
@@ -42,7 +43,7 @@ const props = defineProps({
   },
   label: {
     type: String,
-  }
+  },
 })
 
 /*
@@ -60,4 +61,14 @@ const focusTextarea = () => {
 }
 
 defineExpose({ focusTextarea })
+
+/*
+  directives
+*/
+
+const vAutofocus = {
+  mounted: (el) => {
+    el.focus()
+  },
+}
 </script>
