@@ -18,7 +18,14 @@
         </tr>
       </tbody>
     </table>
-    <input class="input" type="text" placeholder="Do you like noteballs ??" v-autofocus />
+    <input
+      v-model="loveNoteBalls"
+      class="input"
+      type="text"
+      placeholder="Do you like noteballs ??"
+      v-autofocus
+      maxlength="100"
+    />
   </div>
 </template>
 
@@ -29,10 +36,18 @@
 
 import { useStoreNotes } from '@/stores/storeNotes'
 import { vAutofocus } from '@/directives/vAutofocus'
+import { useWatchCharacters } from '@/use/useWatchCharacters'
+import { ref } from 'vue'
 
 /*
     store
   */
 
 const storeNotes = useStoreNotes()
+
+/*
+  love noteballs
+*/
+const loveNoteBalls = ref('')
+useWatchCharacters(loveNoteBalls)
 </script>

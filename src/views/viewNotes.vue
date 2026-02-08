@@ -20,10 +20,11 @@
 /*
     imports
   */
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 import { useStoreNotes } from '@/stores/storeNotes'
 import Note from '@/components/Note/Note.vue'
 import AddEditNote from '@/components/Note/AddEditNote.vue'
+import { useWatchCharacters } from '@/use/useWatchCharacters'
 
 /*
   stores
@@ -47,9 +48,5 @@ const addNote = () => {
   watch characters
 */
 
-watch(newNote, (newValue) => {
-  if (newValue.length === 100) {
-    alert('only 100 characters allowed !!')
-  }
-})
+useWatchCharacters(newNote)
 </script>
