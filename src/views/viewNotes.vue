@@ -14,15 +14,13 @@
 
     <Note v-for="note in storeNotes.notes" :key="note.id" :note="note" />
   </div>
-
-  
 </template>
 
 <script setup>
 /*
     imports
   */
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useStoreNotes } from '@/stores/storeNotes'
 import Note from '@/components/Note/Note.vue'
 import AddEditNote from '@/components/Note/AddEditNote.vue'
@@ -44,4 +42,14 @@ const addNote = () => {
   newNote.value = ''
   addEditNoteRef.value.focusTextarea()
 }
+
+/*
+  watch characters
+*/
+
+watch(newNote, (newValue) => {
+  if (newValue.length === 100) {
+    alert('only 100 characters allowed !!')
+  }
+})
 </script>
