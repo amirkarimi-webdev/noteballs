@@ -12,6 +12,7 @@
           aria-label="menu"
           aria-expanded="false"
           data-target="navbarBasicExample"
+          ref="navbarBurgerRef"
         >
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
@@ -20,13 +21,28 @@
         </a>
       </div>
 
-      <div id="navbarBasicExample" class="navbar-menu" :class="{ 'is-active': showMobileNav }">
+      <div
+        id="navbarBasicExample"
+        ref="navbarMenuRef"
+        class="navbar-menu"
+        :class="{ 'is-active': showMobileNav }"
+      >
         <div class="navbar-end">
-          <RouterLink @click="showMobileNav = false " to="/" class="navbar-item" active-class="is-active has-background-white">
+          <RouterLink
+            @click="showMobileNav = false"
+            to="/"
+            class="navbar-item"
+            active-class="is-active has-background-white"
+          >
             Notes
           </RouterLink>
 
-          <RouterLink @click="showMobileNav = false " to="/stats" class="navbar-item" active-class="is-active has-background-white">
+          <RouterLink
+            @click="showMobileNav = false"
+            to="/stats"
+            class="navbar-item"
+            active-class="is-active has-background-white"
+          >
             Stats
           </RouterLink>
         </div>
@@ -41,12 +57,28 @@
 */
 
 import { ref } from 'vue'
+import { onClickOutside } from '@vueuse/core'
 
 /*
     mobile nav
 */
 
 const showMobileNav = ref(false)
+
+/*
+  click outside to close
+*/
+const navbarMenuRef = ref(null)
+const navbarBurgerRef = ref(null)
+onClickOutside(
+  navbarMenuRef,
+  () => {
+    showMobileNav.value = false
+  },
+  {
+    ignore: [navbarBurgerRef],
+  },
+)
 </script>
 
 <style scoped>
