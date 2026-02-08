@@ -49,5 +49,5 @@ const storeNotes = useStoreNotes()
   love noteballs
 */
 const loveNoteBalls = ref('')
-useWatchCharacters(loveNoteBalls)
+useWatchCharacters(loveNoteBalls, 50)
 </script>
