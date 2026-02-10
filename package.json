@@ -12,6 +12,7 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.95.3",
     "@vueuse/core": "^14.2.0",
     "bulma": "^1.0.4",
     "pinia": "^3.0.4",
