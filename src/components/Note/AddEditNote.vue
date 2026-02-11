@@ -1,16 +1,17 @@
 <template>
   <div class="card p-4" :class="`has-background-${bgColor}`">
     <label v-if="label" class="label has-text-white">{{ label }}</label>
+
     <div class="field">
       <div class="control">
         <textarea
-          :value="modelValue"
-          @input="$emit('update:modelValue', $event.target.value)"
+          v-model="content"
           ref="textareaRef"
           class="textarea"
           :placeholder="placeholder"
           v-autofocus
-          maxlength="100"
+          :maxlength="maxlength"
+          rows="4"
         ></textarea>
       </div>
     </div>
@@ -23,44 +24,37 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import { vAutofocus } from '@/directives/vAutofocus'
 
-/*
-    props
-  */
-const props = defineProps({
-  modelValue: {
-    type: String,
-    requierd: true,
-  },
-  bgColor: {
-    type: String,
-    default: 'success',
-  },
-  placeholder: {
-    type: String,
-    default: 'Type somthing...',
-  },
-  label: {
-    type: String,
-  },
-})
+// استفاده از defineModel (روش مدرن و تمیز در Vue 3)
+const content = defineModel<string>({ required: true })
 
-/*
-emits
-*/
-const emit = defineEmits(['update:modelValue'])
+// props با تایپ دقیق‌تر
+const props = withDefaults(
+  defineProps<{
+    bgColor?: 'success' | 'primary' | 'link' | 'info' | 'warning' | 'danger' | 'white' | 'dark'
+    placeholder?: string
+    label?: string
+    maxlength?: number
+  }>(),
+  {
+    bgColor: 'success',
+    placeholder: 'Type something...',
+    maxlength: 2000, // مقدار منطقی‌تر برای یادداشت
+  },
+)
 
-/*
-  focusTextarea
-*/
-const textareaRef = ref(null)
+// ref برای دسترسی به textarea و متد focus
+const textareaRef = ref<HTMLTextAreaElement | null>(null)
 
 const focusTextarea = () => {
-  textareaRef.value.focus()
+  textareaRef.value?.focus()
 }
 
-defineExpose({ focusTextarea })
+// expose کردن متد برای استفاده در parent
+defineExpose({
+  focusTextarea,
+})
 </script>

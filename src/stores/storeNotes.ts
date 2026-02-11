@@ -198,18 +198,65 @@ export const useStoreNotes = defineStore('notes', () => {
     }
   }
 
-  const deleteNote = (idToDelete: string) => {
-    notes.value = notes.value.filter((note) => note.id !== idToDelete)
+  const deleteNote = async (idToDelete: string) => {
+    // پیدا کردن یادداشت برای rollback در صورت خطا
+    const noteToDelete = notes.value.find((n) => n.id === idToDelete)
+    if (!noteToDelete) return
+
+    // ۱. فوراً از لیست حذف می‌کنیم (optimistic)
+    const originalNotes = [...notes.value]
+    notes.value = notes.value.filter((n) => n.id !== idToDelete)
+
+    try {
+      const { error } = await supabase.from('notes').delete().eq('id', idToDelete)
+
+      if (error) {
+        throw error
+      }
+
+      // اگر موفق بود، دیگر کاری نمی‌کنیم
+      // realtime هم تأیید می‌کند (ولی معمولاً لازم نیست)
+    } catch (err: any) {
+      console.error('خطا در حذف یادداشت:', err)
+
+      // rollback: برگرداندن لیست به حالت قبل
+      notes.value = originalNotes
+
+      error.value = 'حذف انجام نشد – لطفاً دوباره امتحان کنید'
+    }
   }
 
-  const updateNotes = (id: string, content: string) => {
-    const index = notes.value.findIndex((note) => note.id === id)
-    if (index !== -1) {
-      const note = notes.value[index]
-      if (note) {
-        note.content = content
-        note.updated_at = new Date().toISOString()
+  // تغییر نام تابع به updateNote (تک یادداشت)
+  const updateNote = async (id: string, newContent: string) => {
+    if (!newContent?.trim()) return
+
+    const index = notes.value.findIndex((n) => n.id === id)
+    if (index === -1) return
+
+    // از اینجا مطمئن هستیم note وجود دارد
+    const note = notes.value[index]!
+
+    const originalNote = { ...note }
+    const previousUpdatedAt = note.updated_at
+
+    // optimistic
+    notes.value[index] = {
+      ...note,
+      content: newContent,
+      updated_at: new Date().toISOString(),
+    }
+
+    try {
+      const { error } = await supabase.from('notes').update({ content: newContent }).eq('id', id)
+
+      if (error) throw error
+    } catch (err: any) {
+      console.error('خطا در ویرایش:', err)
+      notes.value[index] = {
+        ...originalNote,
+        updated_at: previousUpdatedAt,
       }
+      error.value = 'ویرایش ناموفق بود'
     }
   }
 
@@ -271,7 +318,7 @@ export const useStoreNotes = defineStore('notes', () => {
     fetchNotes,
     addNote,
     deleteNote,
-    updateNotes,
+    updateNote,
     getNoteContent,
     totalNotesCount,
     totalCharacterCount,

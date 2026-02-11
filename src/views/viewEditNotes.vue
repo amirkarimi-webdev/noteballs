@@ -8,53 +8,84 @@
       label="Edit Note"
     >
       <template #buttons>
-        <button @click="$router.back()" class="button is-link is-light mr-2">Cancel</button>
-        <button @click="handelSaveClicked" class="button is-link has-background-link-dark" :disabled="!noteContent">
+        <button @click="router.back()" class="button is-link is-light mr-2">Cancel</button>
+
+        <button
+          @click="handleSave"
+          class="button is-link has-background-link-dark"
+          :disabled="!noteContent || isSaving"
+          :class="{ 'is-loading': isSaving }"
+        >
           Save Note
         </button>
       </template>
     </AddEditNote>
+
+    <!-- نمایش خطا اگر وجود داشت -->
+    <p v-if="storeNotes.error" class="has-text-danger mt-3">
+      {{ storeNotes.error }}
+    </p>
   </div>
 </template>
 
 <script setup>
-/*
-    imports
-*/
-import AddEditNote from '@/components/Note/AddEditNote.vue'
-import { useStoreNotes } from '@/stores/storeNotes'
-import { ref } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useStoreNotes } from '@/stores/storeNotes'
+import AddEditNote from '@/components/Note/AddEditNote.vue'
 
-/*
-    stores
-*/
 const storeNotes = useStoreNotes()
-
-/*
-    router
-*/
-
 const route = useRoute()
 const router = useRouter()
-const noteId = route.params.id
 
-/*
-    note
-*/
+const noteId = route.params.id
+const isSaving = ref(false)
+
+// محتوای یادداشت (از store می‌گیریم)
 const noteContent = ref('')
 
-noteContent.value = storeNotes.getNoteContent(noteId).value
+// بهتر است به صورت computed بگیریم تا با تغییرات store همگام بماند
+const currentNote = computed(() => {
+  return storeNotes.notes.find((n) => n.id === noteId)
+})
 
+// همگام‌سازی اولیه و در تغییرات بعدی
+watch(
+  () => currentNote.value,
+  (note) => {
+    if (note) {
+      noteContent.value = note.content || ''
+    }
+  },
+  { immediate: true },
+)
 
-/*
-    save handler 
-*/
+// اگر یادداشت پیدا نشد → هدایت به صفحه اصلی یا نمایش پیام
+watch(
+  () => currentNote.value,
+  (note, prev) => {
+    if (!note && prev !== undefined) {
+      // یادداشت حذف شده یا وجود ندارد
+      router.replace({ name: 'home' }) // یا هر نامی که برای لیست یادداشت‌ها داری
+    }
+  },
+)
 
-const handelSaveClicked = ()=>{
-    storeNotes.updateNotes(noteId , noteContent.value)
+const handleSave = async () => {
+  if (!noteContent.value.trim()) return
+
+  isSaving.value = true
+  storeNotes.error = null // ریست کردن خطای قبلی
+
+  try {
+    await storeNotes.updateNote(noteId, noteContent.value)
+    // اگر اینجا خطایی رخ ندهد → ذخیره موفق بوده
     router.push('/')
-} 
-
-
+  } catch (err) {
+    console.error('Save failed:', err)
+    // خطا توسط store مدیریت می‌شود (storeNotes.error)
+  } finally {
+    isSaving.value = false
+  }
+}
 </script>
