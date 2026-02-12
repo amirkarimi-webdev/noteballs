@@ -1,9 +1,11 @@
 <template>
-  <NavBar />
+  <v-app>
+    <NavBar />
 
-  <div class="container is-max-desktop px-2 py-4">
-    <RouterView />
-  </div>
+    <div class="container is-max-desktop px-2 py-4">
+      <RouterView />
+    </div>
+  </v-app>
 </template>
 
 <script setup lang="ts">
