@@ -27,6 +27,9 @@
         class="navbar-menu"
         :class="{ 'is-active': showMobileNav }"
       >
+        <div class="navbar-start">
+          <button class="button is-small is-info m-2">Log Out</button>
+        </div>
         <div class="navbar-end">
           <RouterLink
             @click="showMobileNav = false"
