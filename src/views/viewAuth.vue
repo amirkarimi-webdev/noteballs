@@ -69,6 +69,22 @@
             </p>
           </div>
         </form>
+        <v-snackbar
+          v-model="snackbar.show"
+          :color="snackbar.color"
+          :timeout="snackbar.timeout"
+          location="top"
+          variant="flat"
+          elevation="24"
+        >
+          <v-icon left class="mr-2">
+            {{ snackbar.color === 'success' ? 'mdi-check-circle' : 'mdi-alert-circle' }}
+          </v-icon>
+          {{ snackbar.message }}
+          <template #actions>
+            <v-btn variant="text" @click="snackbar.show = false">Close</v-btn>
+          </template>
+        </v-snackbar>
       </div>
     </div>
   </div>
@@ -92,6 +108,18 @@ const form = ref({
   password: '',
 })
 
+// Snackbar state
+const snackbar = ref({
+  show: false,
+  message: '',
+  color: 'success', // یا 'error'
+  timeout: 4000, // میلی‌ثانیه
+})
+
+const showSnackbar = (msg: string, color: 'success' | 'error' = 'success', timeout = 4000) => {
+  snackbar.value = { show: true, message: msg, color, timeout }
+}
+
 const onSubmit = async () => {
   errorMessage.value = ''
   successMessage.value = ''
@@ -111,17 +139,23 @@ const onSubmit = async () => {
   try {
     if (isRegisterMode.value) {
       await storeAuth.registerUser(form.value)
-      successMessage.value = 'Registration successful! Moving to notes...'
+      showSnackbar('Registration successful! Redirecting to notes...', 'success')
+      // successMessage.value = 'Registration successful! Moving to notes...'
       setTimeout(() => {
         router.push({ name: 'notes' })
-      }, 1500)
+      }, 1800)
     } else {
       await storeAuth.loginUser(form.value)
-      successMessage.value = 'Successful login! Transferring...'
-      router.push({ name: 'notes' })
+      showSnackbar('Login successful! Redirecting...', 'success')
+      // successMessage.value = 'Successful login! Transferring...'
+      setTimeout(() => {
+        router.push({ name: 'notes' })
+      }, 1800)
     }
   } catch (err: unknown) {
-    errorMessage.value = err instanceof Error ? err.message : 'An error occurred. Please try again.'
+    const msg = err instanceof Error ? err.message : 'An error occurred. Please try again.'
+    showSnackbar(msg, 'error', 6000)
+    errorMessage.value = msg
   } finally {
     isLoading.value = false
   }
