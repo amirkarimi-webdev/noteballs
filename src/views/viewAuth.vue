@@ -88,9 +88,12 @@
       </div>
     </div>
   </div>
+
+  <VerifyEmailModal v-model="showVerifyModal" :email="form.email" @show-snackbar="showSnackbar" />
 </template>
 
 <script setup lang="ts">
+import VerifyEmailModal from '@/components/Auth/VerifyEmailModal.vue'
 import { ref } from 'vue'
 import { useStoreAuth } from '@/stores/storeAuth'
 import { useRouter } from 'vue-router'
@@ -102,6 +105,7 @@ const isRegisterMode = ref(false)
 const isLoading = ref(false)
 const errorMessage = ref<string>('')
 const successMessage = ref<string>('')
+const showVerifyModal = ref(false)
 
 const form = ref({
   email: '',
@@ -116,7 +120,11 @@ const snackbar = ref({
   timeout: 4000, // میلی‌ثانیه
 })
 
-const showSnackbar = (msg: string, color: 'success' | 'error' = 'success', timeout = 4000) => {
+const showSnackbar = (
+  msg: string,
+  color: 'success' | 'error' | 'info' = 'success',
+  timeout = 4000,
+) => {
   snackbar.value = { show: true, message: msg, color, timeout }
 }
 
@@ -139,14 +147,13 @@ const onSubmit = async () => {
   try {
     if (isRegisterMode.value) {
       await storeAuth.registerUser(form.value)
-      showSnackbar('Registration successful! Redirecting to notes...', 'success')
+      showVerifyModal.value = true
+
+      showSnackbar('A verification code has been sent to your email.', 'info', 8000)
       // successMessage.value = 'Registration successful! Moving to notes...'
-      setTimeout(() => {
-        router.push({ name: 'notes' })
-      }, 1800)
     } else {
       await storeAuth.loginUser(form.value)
-      showSnackbar('Login successful! Redirecting...', 'success')
+      showSnackbar('Login successful! Redirecting ...', 'success')
       // successMessage.value = 'Successful login! Transferring...'
       setTimeout(() => {
         router.push({ name: 'notes' })

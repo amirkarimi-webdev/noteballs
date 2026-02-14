@@ -87,6 +87,26 @@ export const useStoreAuth = defineStore('auth', () => {
     user.value = session?.user ?? null
   })
 
+  const verifyOtp = async (email: string, token: string) => {
+    const { error } = await supabase.auth.verifyOtp({
+      email,
+      token,
+      type: 'signup',
+    })
+    if (error) throw error
+    // اگر موفقیت‌آمیز بود، user رو بروزرسانی کن
+    const { data } = await supabase.auth.getUser()
+    user.value = data.user
+  }
+
+  const resendOtp = async (email: string) => {
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email,
+    })
+    if (error) throw error
+  }
+
   // در ابتدای استور، کاربر فعلی رو بگیریم
   getCurrentUser()
 
@@ -98,5 +118,7 @@ export const useStoreAuth = defineStore('auth', () => {
     loginUser,
     logout,
     getCurrentUser,
+    verifyOtp,
+    resendOtp,
   }
 })
