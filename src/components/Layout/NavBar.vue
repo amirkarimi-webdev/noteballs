@@ -28,24 +28,30 @@
         :class="{ 'is-active': showMobileNav }"
       >
         <div class="navbar-start">
-          <button v-if="storeAuth.user" @click="logout" class="button is-small is-info m-2">
-            Log Out {{ storeAuth.user.email }}
-          </button>
+          <div v-if="storeAuth.user" class="navbar-item m-2">
+            <button @click="logout" class="button is-small">
+              Logout
+              <span class="has-text-grey-light is-size-7">
+                ({{ storeAuth.user.email.split('@')[0] }})
+              </span>
+            </button>
+          </div>
           <router-link
             v-else
             @click="showMobileNav = false"
-            to="/auth"
-            class="button is-small is-info m-2"
+            :to="{ name: 'auth' }"
+            class="button is-size-7 m-3"
           >
-            login / register
+            Login / Register
           </router-link>
         </div>
+
         <div class="navbar-end">
           <RouterLink
             @click="showMobileNav = false"
-            to="/"
+            :to="{ name: 'notes' }"
             class="navbar-item"
-            active-class="is-active has-background-white"
+            active-class="is-active has-background-white has-text-success"
           >
             Notes
           </RouterLink>
@@ -54,7 +60,7 @@
             @click="showMobileNav = false"
             to="/stats"
             class="navbar-item"
-            active-class="is-active has-background-white"
+            active-class="is-active has-background-white has-text-success"
           >
             Stats
           </RouterLink>
@@ -100,8 +106,12 @@ onClickOutside(
 // logout
 const logout = async () => {
   showMobileNav.value = false
-  await storeAuth.logout()
-  router.push('/auth')
+  try {
+    await storeAuth.logout()
+    router.push({ name: 'auth' })
+  } catch (err) {
+    console.error('Logout failed:', err)
+  }
 }
 </script>
 
@@ -109,8 +119,17 @@ const logout = async () => {
 @media (max-width: 1023px) {
   .navbar-menu {
     position: absolute;
+    top: 100%;
     left: 0;
     width: 100%;
+    background: #48c774; /* هم‌رنگ navbar */
+    z-index: 1000;
   }
+  .navbar-item {
+    padding: 0.75rem 1rem;
+  }
+}
+.navbar-item.is-active {
+  font-weight: bold;
 }
 </style>
