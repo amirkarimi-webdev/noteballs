@@ -29,7 +29,7 @@
         block
         @click="verifyOtp"
       >
-        code verification
+        verification
       </v-btn>
 
       <div class="text-caption">
@@ -79,13 +79,13 @@ const verifyOtp = async () => {
 
   try {
     await storeAuth.verifyOtp(props.email, otp.value) // فرض بر اینه که در storeAuth تعریف شده
-    emit('show-snackbar', 'حساب با موفقیت تأیید شد!', 'success')
+    emit('show-snackbar', 'Account successfully verified!', 'success')
     internalValue.value = false
     setTimeout(() => {
       router.push({ name: 'notes' })
     }, 1800)
   } catch (err: unknown) {
-    errorMsg.value = err instanceof Error ? err.message : 'کد اشتباه است یا منقضی شده'
+    errorMsg.value = err instanceof Error ? err.message : 'The code is incorrect or expired.'
     emit('show-snackbar', errorMsg.value, 'error', 6000)
   } finally {
     isVerifying.value = false
@@ -96,9 +96,9 @@ const resendOtp = async () => {
   isVerifying.value = true
   try {
     await storeAuth.resendOtp(props.email) // ← این متد درست کار می‌کنه
-    emit('show-snackbar', 'کد جدید ارسال شد', 'info')
+    emit('show-snackbar', 'New code sent', 'info')
   } catch (err: unknown) {
-    errorMsg.value = err instanceof Error ? err.message : 'ارسال مجدد ناموفق بود'
+    errorMsg.value = err instanceof Error ? err.message : 'Resend failed'
     emit('show-snackbar', errorMsg.value, 'error', 6000)
   } finally {
     isVerifying.value = false

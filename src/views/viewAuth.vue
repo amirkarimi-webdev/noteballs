@@ -150,11 +150,9 @@ const onSubmit = async () => {
       showVerifyModal.value = true
 
       showSnackbar('A verification code has been sent to your email.', 'info', 8000)
-      // successMessage.value = 'Registration successful! Moving to notes...'
     } else {
       await storeAuth.loginUser(form.value)
       showSnackbar('Login successful! Redirecting ...', 'success')
-      // successMessage.value = 'Successful login! Transferring...'
       setTimeout(() => {
         router.push({ name: 'notes' })
       }, 1800)
