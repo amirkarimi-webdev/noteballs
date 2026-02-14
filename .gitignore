@@ -7,36 +7,59 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-.DS_Store
-dist
-dist-ssr
-coverage
-*.local
+# Node / Dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
 
-# Editor directories and files
-.vscode/*
+# Build outputs
+dist/
+dist-ssr/
+coverage/
+
+# Environment variables (SUPER IMPORTANT - never commit API keys!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
 !.vscode/extensions.json
-.idea
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
 
+# TypeScript
 *.tsbuildinfo
 
-.eslintcache
-
-# Cypress
-/cypress/videos/
-/cypress/screenshots/
-
-# Vitest
-__screenshots__/
-
-# Vite
+# Vite cache / temp
+.vite/
 *.timestamp-*-*.mjs
 
-# Supabase
-.env.local
+# Supabase local development
+supabase/.temp/
+supabase/functions/.temp/
+supabase/migrations/  
+# Cypress 
+cypress/videos/
+cypress/screenshots/
+
+# Vitest / Testing
+__screenshots__/
+vitest.config.ts.cache
+
+# ESLint / Prettier cache
+.eslintcache
+.prettierrc.cache
+
+# macOS / Windows temp
+.AppleDouble
+.LSOverride
+ehthumbs.db
