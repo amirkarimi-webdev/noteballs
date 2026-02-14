@@ -1,42 +1,43 @@
-# vue-compositionsapi-noteballs
+# Noteballs
 
-This template should help get you started developing with Vue 3 in Vite.
+یک اپلیکیشن مدرن و ساده برای مدیریت یادداشت‌ها، ساخته‌شده با تکنولوژی‌های روز.
 
-## Recommended IDE Setup
+- **Frontend**: Vue 3 (Composition API + TypeScript) + Vite  
+- **State Management**: Pinia  
+- **UI**: Vuetify 3  
+- **Backend & Auth**: Supabase (Auth با OTP، Realtime Database، RLS)  
+- **Icons**: Font Awesome + MDI  
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## ویژگی‌ها (Features)
 
-## Recommended Browser Setup
+- ثبت‌نام و ورود با ایمیل + رمز عبور  
+- تأیید ایمیل با کد OTP (۶ رقمی)  
+- ایجاد، ویرایش، حذف و مشاهده یادداشت‌های شخصی  
+- به‌روزرسانی realtime (تغییرات فوری در همه دستگاه‌ها)  
+- Row Level Security (RLS) – هر کاربر فقط یادداشت‌های خودش را می‌بیند  
+- اسکلت لودینگ (Skeleton Loading) هنگام بارگذاری  
+- نوتیفیکیشن با v-snackbar (پیام موفقیت/خطا)  
+- طراحی ریسپانسیو و موبایل‌فرندلی  
+- منوی ناوبری با حالت موبایل و دکمه خروج  
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## تکنولوژی‌های استفاده‌شده
 
-## Type Support for `.vue` Imports in TS
+- Vue 3 + Vite + TypeScript  
+- Pinia (state management)  
+- Vuetify 3 (UI components)  
+- Supabase (Auth, PostgreSQL, Realtime)  
+- @vueuse/core (utilities)  
+- v-otp-input (برای ورود کد تأیید)  
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## شروع سریع (Quick Start)
 
-## Customize configuration
+### پیش‌نیازها
+- Node.js ≥ 18  
+- npm / pnpm / yarn  
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+### نصب و اجرا
 
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
+1. پروژه را کلون کنید
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/noteballs.git
+   cd noteballs
