@@ -26,6 +26,7 @@
 - Pinia (state management)  
 - Vuetify 3 (UI components)  
 - Supabase (Auth, PostgreSQL, Realtime)  
+- Bulma 
 - @vueuse/core (utilities)  
 - v-otp-input (برای ورود کد تأیید)  
 
@@ -41,3 +42,37 @@
    ```bash
    git clone https://github.com/YOUR_USERNAME/noteballs.git
    cd noteballs
+
+2. وابستگی‌ها را نصب کنید
+   ```bash
+   npm install
+   #or
+   pnpm install
+
+3. فایل محیطی (.env) بسازید
+   در ریشه پروژه فایل .env.local ایجاد کنید:
+   مقادیر را از داشبورد Supabase → Settings → API کپی کنید.
+   ```bash
+   VITE_SUPABASE_URL=https://your-project-id.supabase.co
+   VITE_SUPABASE_ANON_KEY=eyJh...
+   
+
+4. سرور توسعه را اجرا کنید
+   ```bash
+   npm run dev
+   #or
+   pnpm dev
+
+5. مرورگر را باز کنید: 
+   ```bash
+   http://localhost:5173
+
+
+## امنیت (Security)
+- Row Level Security (RLS) روی جدول notes فعال است
+- کاربران فقط می‌توانند یادداشت‌های خودشان را ببینند/ویرایش کنند/حذف کنند
+- ستون user_id با auth.uid() مقایسه می‌شود
+- تأیید ایمیل با کد OTP برای امنیت بیشتر
+
+
+
