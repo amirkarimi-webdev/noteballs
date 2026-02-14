@@ -28,7 +28,17 @@
         :class="{ 'is-active': showMobileNav }"
       >
         <div class="navbar-start">
-          <button class="button is-small is-info m-2">Log Out</button>
+          <button v-if="storeAuth.user" @click="logout" class="button is-small is-info m-2">
+            Log Out {{ storeAuth.user.email }}
+          </button>
+          <router-link
+            v-else
+            @click="showMobileNav = false"
+            to="/auth"
+            class="button is-small is-info m-2"
+          >
+            login / register
+          </router-link>
         </div>
         <div class="navbar-end">
           <RouterLink
@@ -61,6 +71,10 @@
 
 import { ref } from 'vue'
 import { onClickOutside } from '@vueuse/core'
+import { useStoreAuth } from '@/stores/storeAuth'
+import router from '@/router'
+
+const storeAuth = useStoreAuth()
 
 /*
     mobile nav
@@ -82,6 +96,13 @@ onClickOutside(
     ignore: [navbarBurgerRef],
   },
 )
+
+// logout
+const logout = async () => {
+  showMobileNav.value = false
+  await storeAuth.logout()
+  router.push('/auth')
+}
 </script>
 
 <style scoped>

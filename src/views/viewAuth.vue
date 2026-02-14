@@ -1,48 +1,71 @@
 <template>
-  <div class="auth">
-    <div class="tabs is-centered">
+  <div class="auth pa-4">
+    <div class="tabs is-centered mb-5">
       <ul>
-        <li :class="{ 'is-active': !register }">
-          <a @click.prevent="register = false">Login</a>
+        <li :class="{ 'is-active': !isRegisterMode }">
+          <a @click.prevent="isRegisterMode = false">Login</a>
         </li>
-        <li :class="{ 'is-active': register }">
-          <a @click.prevent="register = true">Register</a>
+        <li :class="{ 'is-active': isRegisterMode }">
+          <a @click.prevent="isRegisterMode = true">Register</a>
         </li>
       </ul>
     </div>
 
-    <div class="card auth-form">
+    <div class="card auth-form mx-auto" style="max-width: 420px">
       <div class="card-content">
-        <div class="title has-text-centered">{{ formTitle }}</div>
+        <p class="title is-4 has-text-centered mb-5">
+          {{ isRegisterMode ? 'Register' : 'Login' }}
+        </p>
 
         <form @submit.prevent="onSubmit">
           <div class="field">
             <label class="label">Email</label>
-            <p class="control has-icons-left has-icons-right">
-              <input v-model="credentials.email" class="input" type="email" placeholder="Email" />
+            <div class="control has-icons-left">
+              <input
+                v-model="form.email"
+                class="input"
+                type="email"
+                placeholder="example@email.com"
+                required
+                autocomplete="email"
+              />
               <span class="icon is-small is-left">
                 <i class="fas fa-envelope"></i>
               </span>
-            </p>
+            </div>
           </div>
+
           <div class="field">
             <label class="label">Password</label>
-            <p class="control has-icons-left">
+            <div class="control has-icons-left">
               <input
-                v-model="credentials.password"
+                v-model="form.password"
                 class="input"
                 type="password"
-                placeholder="Password"
+                placeholder="password"
+                required
+                autocomplete="current-password"
               />
               <span class="icon is-small is-left">
                 <i class="fas fa-lock"></i>
               </span>
-            </p>
+            </div>
           </div>
 
-          <div class="field is-grouped is-grouped-right">
+          <p v-if="errorMessage" class="help is-danger mt-3">
+            {{ errorMessage }}
+          </p>
+
+          <div class="field is-grouped is-grouped-right mt-5">
             <p class="control">
-              <button class="button is-primary">{{ formTitle }}</button>
+              <button
+                class="button is-primary"
+                :class="{ 'is-loading': isLoading }"
+                :disabled="isLoading"
+                type="submit"
+              >
+                {{ isRegisterMode ? 'Register' : 'Login' }}
+              </button>
             </p>
           </div>
         </form>
@@ -51,46 +74,63 @@
   </div>
 </template>
 
-<script setup>
-// import
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useStoreAuth } from '@/stores/storeAuth'
+import { useRouter } from 'vue-router'
 
-import { computed, reactive, ref } from 'vue'
+const storeAuth = useStoreAuth()
+const router = useRouter()
 
-// computed
+const isRegisterMode = ref(false)
+const isLoading = ref(false)
+const errorMessage = ref<string>('')
+const successMessage = ref<string>('')
 
-const register = ref(false)
-
-// form title
-
-const formTitle = computed(() => {
-  return register.value ? 'Register' : 'Login'
-})
-
-// credentials
-
-const credentials = reactive({
+const form = ref({
   email: '',
   password: '',
 })
 
-// submit
+const onSubmit = async () => {
+  errorMessage.value = ''
+  successMessage.value = ''
 
-const onSubmit = () => {
-  if (!credentials.email || !credentials.password) {
-    alert('email or password is empty')
-  } else {
-    if (register.value) {
-      console.log('register')
+  if (!form.value.email.trim() || !form.value.password.trim()) {
+    errorMessage.value = 'Please enter email and password.'
+    return
+  }
+
+  if (form.value.password.length < 6) {
+    errorMessage.value = 'Password must be at least 6 characters'
+    return
+  }
+
+  isLoading.value = true
+
+  try {
+    if (isRegisterMode.value) {
+      await storeAuth.registerUser(form.value)
+      successMessage.value = 'Registration successful! Moving to notes...'
+      setTimeout(() => {
+        router.push({ name: 'notes' })
+      }, 1500)
     } else {
-      console.log('login')
+      await storeAuth.loginUser(form.value)
+      successMessage.value = 'Successful login! Transferring...'
+      router.push({ name: 'notes' })
     }
+  } catch (err: unknown) {
+    errorMessage.value = err instanceof Error ? err.message : 'An error occurred. Please try again.'
+  } finally {
+    isLoading.value = false
   }
 }
 </script>
 
-<style>
+<style scoped>
 .auth-form {
-  max-width: 400px;
+  max-width: 420px;
   margin: 0 auto;
 }
 </style>

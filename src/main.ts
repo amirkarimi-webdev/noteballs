@@ -7,4 +7,6 @@ import '@fortawesome/fontawesome-free/css/all.min.css'
 import 'bulma/css/bulma.min.css'
 import vuetify from './plugins/vuetify'
 
-createApp(App).use(createPinia()).use(router).use(vuetify).mount('#app')
+const pinia = createPinia()
+
+createApp(App).use(pinia).use(router).use(vuetify).mount('#app')
